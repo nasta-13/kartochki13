@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>FlashcardApp</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>FlashcardApp</div>
+    <div>
+        <button onclick="openLanguageSelector()">Сменить язык</button>
+        <span id="userName"></span>
+        <button onclick="logout()">Выход</button>
+    </div>
+</header>
+
+<div class="layout">
+
+<nav class="sidebar">
+    <button onclick="showSection('home')">Главная</button>
+    <button onclick="showSection('cards')">Карточки</button>
+    <button onclick="showSection('study')">Обучение</button>
+    <button onclick="showSection('add')">Добавить слово</button>
+    <button onclick="showSection('stats')">Статистика</button>
+</nav>
+
+<main class="main">
+
+<section id="home" class="page">
+    <h1>Главная</h1>
+    <p>Язык: <span id="currentLang"></span></p>
+    <p>Всего слов: <span id="totalWords"></span></p>
+    <p>Выучено (3+): <span id="learnedWords"></span></p>
+
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+</section>
+
+<section id="cards" class="page hidden">
+    <h1>Карточки</h1>
+    <div id="cardList" class="card-grid"></div>
+</section>
+
+<section id="study" class="page hidden">
+    <h1>Обучение</h1>
+
+    <div class="flip-card study-card" id="studyCard">
+        <div class="flip-inner">
+            <div class="flip-front" id="studyFront"></div>
+            <div class="flip-back" id="studyBack"></div>
+        </div>
+    </div>
+
+    <div class="study-buttons">
+        <button onclick="rateCard(false)">Не знаю</button>
+        <button onclick="rateCard(true)">Знаю</button>
+    </div>
+</section>
+
+<section id="add" class="page hidden">
+    <h1>Добавить слово</h1>
+    <input id="newWord" placeholder="Слово">
+    <input id="newTranslation" placeholder="Перевод">
+    <button onclick="addWord()">Добавить</button>
+</section>
+
+<section id="stats" class="page hidden">
+    <h1>Статистика</h1>
+    <p>Всего слов: <span id="statTotal"></span></p>
+    <p>Выучено: <span id="statLearned"></span></p>
+</section>
+
+<!-- Окно смены языка -->
+<!-- LANGUAGE OVERLAY -->
+<div id="languageOverlay" class="overlay hidden">
+
+    <div class="overlay-content">
+        <h1>Сменить язык</h1>
+
+        <div class="language-grid">
+            <div class="lang-card" onclick="changeLanguage('en')">English</div>
+            <div class="lang-card" onclick="changeLanguage('fr')">French</div>
+            <div class="lang-card" onclick="changeLanguage('cn')">Chinese</div>
+        </div>
+
+        <button class="close-btn" onclick="closeLanguageSelector()">Закрыть</button>
+    </div>
+
+</div>
+</section>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
